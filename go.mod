@@ -1,4 +1,4 @@
-module github.com/avisek/jackett-search-bot
+module github.com/avikekkk/jackett-telegram-bot-go
 
 go 1.26.5
 

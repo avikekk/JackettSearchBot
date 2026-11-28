@@ -20,9 +20,9 @@ import (
 	"github.com/gotd/td/tg"
 	"github.com/gotd/td/tgerr"
 
-	"github.com/avisek/jackett-search-bot/internal/config"
-	"github.com/avisek/jackett-search-bot/internal/jackett"
-	"github.com/avisek/jackett-search-bot/internal/store"
+	"github.com/avikekkk/jackett-telegram-bot-go/internal/config"
+	"github.com/avikekkk/jackett-telegram-bot-go/internal/jackett"
+	"github.com/avikekkk/jackett-telegram-bot-go/internal/store"
 )
 
 // helpText is built once at startup so the flag list follows the indexer
