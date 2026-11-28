@@ -15,8 +15,9 @@ import (
 // DefaultSearchRedact is used when SEARCH_REDACT_SECONDS is not set.
 const DefaultSearchRedact = 300 * time.Second
 
-// DefaultMaxResults is how many releases one page shows when MAX_RESULTS is not set.
-const DefaultMaxResults = 10
+// DefaultResultsPerPage is how many releases one page shows when
+// SEARCH_RESULTS_PER_PAGE is not set.
+const DefaultResultsPerPage = 10
 
 // DefaultDatabasePath is used when DATABASE_PATH is not set.
 const DefaultDatabasePath = "jackettbot.db"
@@ -44,8 +45,8 @@ type Bot struct {
 	JackettURL    string
 	JackettAPIKey string
 
-	// MaxResults is the page size of a /r result message.
-	MaxResults int
+	// SearchResultsPerPage is the page size of a /r result message.
+	SearchResultsPerPage int
 
 	// SearchRedact is how long a search result message stays visible before it
 	// is redacted automatically. Zero disables auto-redaction.
@@ -69,6 +70,21 @@ func clean(value string) string { return strings.TrimSpace(value) }
 
 func env(name string) string { return clean(os.Getenv(name)) }
 
+// renamed maps settings this bot used to read to their current names, so an
+// old .env fails loudly instead of being silently ignored.
+var renamed = map[string]string{
+	"MAX_RESULTS": "SEARCH_RESULTS_PER_PAGE",
+}
+
+func checkRenamed() error {
+	for old, current := range renamed {
+		if env(old) != "" {
+			return configErrorf("%s has been renamed to %s; update .env", old, current)
+		}
+	}
+	return nil
+}
+
 // parseSearchRedact reads a whole number of seconds; 0 disables auto-redaction.
 func parseSearchRedact(value string) (time.Duration, error) {
 	if value == "" {
@@ -81,13 +97,13 @@ func parseSearchRedact(value string) (time.Duration, error) {
 	return time.Duration(seconds) * time.Second, nil
 }
 
-func parseMaxResults(value string) (int, error) {
+func parseResultsPerPage(value string) (int, error) {
 	if value == "" {
-		return DefaultMaxResults, nil
+		return DefaultResultsPerPage, nil
 	}
 	count, err := strconv.Atoi(value)
 	if err != nil || count < 1 {
-		return 0, configErrorf("MAX_RESULTS must be a whole number of results per page, at least 1")
+		return 0, configErrorf("SEARCH_RESULTS_PER_PAGE must be a whole number of results per page, at least 1")
 	}
 	return count, nil
 }
@@ -126,6 +142,9 @@ func parseJackettURL(value string) (string, error) {
 func Load() (*Bot, error) {
 	// A missing .env is fine when the environment is already populated.
 	_ = godotenv.Load()
+	if err := checkRenamed(); err != nil {
+		return nil, err
+	}
 
 	telegramAPIIDRaw := env("TELEGRAM_API_ID")
 	telegramAPIHash := env("TELEGRAM_API_HASH")
@@ -173,7 +192,7 @@ func Load() (*Bot, error) {
 		return nil, err
 	}
 
-	maxResults, err := parseMaxResults(env("MAX_RESULTS"))
+	resultsPerPage, err := parseResultsPerPage(env("SEARCH_RESULTS_PER_PAGE"))
 	if err != nil {
 		return nil, err
 	}
@@ -189,15 +208,15 @@ func Load() (*Bot, error) {
 	}
 
 	return &Bot{
-		TelegramAPIID:     telegramAPIID,
-		TelegramAPIHash:   telegramAPIHash,
-		TelegramBotToken:  telegramBotToken,
-		OwnerID:           ownerID,
-		AuthorizedChatIDs: authorizedChatIDs,
-		JackettURL:        jackettURL,
-		JackettAPIKey:     jackettAPIKey,
-		MaxResults:        maxResults,
-		SearchRedact:      searchRedact,
-		DatabasePath:      databasePath,
+		TelegramAPIID:        telegramAPIID,
+		TelegramAPIHash:      telegramAPIHash,
+		TelegramBotToken:     telegramBotToken,
+		OwnerID:              ownerID,
+		AuthorizedChatIDs:    authorizedChatIDs,
+		JackettURL:           jackettURL,
+		JackettAPIKey:        jackettAPIKey,
+		SearchResultsPerPage: resultsPerPage,
+		SearchRedact:         searchRedact,
+		DatabasePath:         databasePath,
 	}, nil
 }

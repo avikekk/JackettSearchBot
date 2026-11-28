@@ -12,8 +12,8 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/avisek/jackett-search-bot/internal/bot"
-	"github.com/avisek/jackett-search-bot/internal/config"
+	"github.com/avikekkk/jackett-telegram-bot-go/internal/bot"
+	"github.com/avikekkk/jackett-telegram-bot-go/internal/config"
 )
 
 // logFile mirrors bot.LogFilePath, which the /logs command uploads.

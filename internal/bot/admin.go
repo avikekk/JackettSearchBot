@@ -13,7 +13,7 @@ import (
 )
 
 // LogFilePath is the rotating log the /logs command uploads.
-const LogFilePath = "logs/jackett_bot.log"
+const LogFilePath = "logs/jackettbot.log"
 
 // handleLogs sends the current log file to the owner.
 func (r *request) handleLogs(ctx context.Context) {

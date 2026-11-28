@@ -1,6 +1,9 @@
 package config
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestParseJackettURL(t *testing.T) {
 	cases := []struct {
@@ -24,5 +27,16 @@ func TestParseJackettURL(t *testing.T) {
 		if got != tc.want {
 			t.Errorf("parseJackettURL(%q) = %q, want %q", tc.in, got, tc.want)
 		}
+	}
+}
+
+// A setting under its old name has to stop startup with the new name rather
+// than be silently ignored.
+func TestLoadRejectsOldNames(t *testing.T) {
+	t.Chdir(t.TempDir())
+	t.Setenv("MAX_RESULTS", "10")
+	_, err := Load()
+	if err == nil || !strings.Contains(err.Error(), "SEARCH_RESULTS_PER_PAGE") {
+		t.Errorf("MAX_RESULTS set: err = %v", err)
 	}
 }

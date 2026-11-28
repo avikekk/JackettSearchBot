@@ -1,23 +1,22 @@
-# Go build output
-/bin/
-/jackettbot
-
-# IDE / editor
-.vscode/
-.idea/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Local environment/secrets
+# Secrets. Keep .env.example committed, never the real .env.
 .env
 *.env
+!.env.example
 
-# Runtime logs
+# Build output
+/bin/
+
+# Runtime state: logs and the SQLite database
 logs/
 *.log
-
-# Local runtime database
 *.db
 *.db-journal
+
+# Editors, OS files and local tool state
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+.codex/
+.claude/settings.local.json

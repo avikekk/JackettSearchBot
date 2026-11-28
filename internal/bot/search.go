@@ -18,7 +18,7 @@ import (
 	messagepeer "github.com/gotd/td/telegram/message/peer"
 	"github.com/gotd/td/tg"
 
-	"github.com/avisek/jackett-search-bot/internal/jackett"
+	"github.com/avikekkk/jackett-telegram-bot-go/internal/jackett"
 )
 
 const (
@@ -170,7 +170,7 @@ func (r *request) handleRelease(ctx context.Context) {
 		createdAt: time.Now(),
 	})
 
-	pageSize := r.bot.cfg.MaxResults
+	pageSize := r.bot.cfg.SearchResultsPerPage
 	text, totalPages, page := buildSearchPageText(results, query, opts, 0, pageSize)
 	log.Info("Search completed", "results", len(results))
 	if err := r.edit(ctx, searchingMsgID, text, buildSearchPageMarkup(token, page, totalPages)); err != nil {
@@ -461,7 +461,7 @@ func (b *Bot) paginateSearch(ctx context.Context, e tg.Entities, u *tg.UpdateBot
 	}
 
 	text, totalPages, safePage := buildSearchPageText(
-		session.results, session.query, session.opts, page, b.cfg.MaxResults)
+		session.results, session.query, session.opts, page, b.cfg.SearchResultsPerPage)
 	if err := b.editCallbackMessage(ctx, e, u, text, buildSearchPageMarkup(token, safePage, totalPages)); err != nil {
 		if !isNotModified(err) {
 			b.log.Warn("Failed to edit search page", "err", err)

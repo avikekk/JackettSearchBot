@@ -11,7 +11,7 @@ import (
 	"github.com/shirou/gopsutil/v4/disk"
 	"github.com/shirou/gopsutil/v4/mem"
 
-	"github.com/avisek/jackett-search-bot/internal/jackett"
+	"github.com/avikekkk/jackett-telegram-bot-go/internal/jackett"
 )
 
 // readableTime renders a duration compactly, as "1d2h3m4s".
