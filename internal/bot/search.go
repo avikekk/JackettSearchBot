@@ -350,7 +350,7 @@ func buildSearchPageText(
 }
 
 func buildSearchPageMarkup(token string, page, totalPages int) tg.ReplyMarkupClass {
-	var nav []tg.KeyboardButtonClass
+	var nav []tg.KeyboardInlineButton
 	if page > 0 {
 		nav = append(nav, markup.Callback("PREV", []byte("jks:"+token+":"+strconv.Itoa(page-1))))
 	}
@@ -363,8 +363,8 @@ func buildSearchPageMarkup(token string, page, totalPages int) tg.ReplyMarkupCla
 	}
 
 	return markup.InlineKeyboard(
-		tg.KeyboardButtonRow{Buttons: nav},
-		tg.KeyboardButtonRow{Buttons: []tg.KeyboardButtonClass{
+		tg.KeyboardInlineButtonRow{Buttons: nav},
+		tg.KeyboardInlineButtonRow{Buttons: []tg.KeyboardInlineButton{
 			markup.Callback("CLOSE", []byte("jksc:"+token)),
 		}},
 	)
